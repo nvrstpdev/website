@@ -137,25 +137,75 @@
 
     <!-- WIDOK 1: Główna strona -->
     <div id="view-1" class="flex min-h-screen w-full flex-col items-center justify-between px-4 py-8 sm:p-12">
+
+      <!-- PC: Duże okienko View Video Trailer po lewej stronie -->
+      <a
+        href="https://youtu.be/2eJfh0Q6SMU"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group fixed left-5 top-1/2 z-20 hidden w-64 -translate-y-1/2 flex-col gap-3 rounded-2xl border border-purple-500/35 bg-[#160a2a]/85 p-4 text-left no-underline shadow-2xl backdrop-blur-md transition hover:border-pink-400/75 hover:shadow-purple-500/25 lg:flex"
+      >
+        <div class="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border border-purple-400/25 bg-gradient-to-br from-purple-900/70 via-[#250b47] to-[#0f0323]">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full border border-pink-400/50 bg-pink-500/25 text-white shadow-lg transition duration-300 group-hover:scale-110 group-hover:bg-pink-500/40">
+            <svg class="ml-0.5 h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </div>
+          <span class="absolute bottom-2 right-2 rounded bg-black/65 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-purple-200 uppercase">
+            YouTube
+          </span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="text-base font-bold text-white transition group-hover:text-pink-200">
+            View Video Trailer
+          </span>
+          <span class="text-xs leading-snug text-purple-200/80">
+            Watch the official NeverStop trailer on YouTube
+          </span>
+        </div>
+      </a>
+
+      <!-- PC: Przyciski Guide (nad Blur Roulette) oraz Try Blur Roulette po prawej stronie -->
+      <div class="fixed right-5 top-1/2 z-20 hidden w-56 -translate-y-1/2 flex-col gap-3 lg:flex">
+        <a
+          href="https://getneverstop.com/guide"
+          class="group flex w-full flex-col items-start gap-1.5 rounded-2xl border border-purple-500/35 bg-[#160a2a]/80 px-4 py-3.5 text-left no-underline shadow-xl backdrop-blur-md transition hover:border-pink-400/70"
+        >
+          <div class="flex items-center gap-2">
+            <svg class="h-4 w-4 shrink-0 text-purple-300 transition group-hover:text-pink-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span class="text-sm font-bold text-white transition group-hover:text-pink-200">
+              Guide
+            </span>
+          </div>
+          <span class="text-[11px] leading-snug text-purple-200/80">
+            Setup, FFmpeg, haptics & formatting
+          </span>
+        </a>
+
+        <a
+          href="https://getneverstop.com/blurroulette"
+          class="group flex w-full flex-col items-start gap-1.5 rounded-2xl border border-purple-500/35 bg-[#160a2a]/80 px-4 py-3.5 text-left no-underline shadow-xl backdrop-blur-md transition hover:border-pink-400/70"
+        >
+          <div class="flex items-center gap-2">
+            <svg class="h-4 w-4 shrink-0 text-pink-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="text-sm font-bold text-white">
+              Try Blur Roulette
+            </span>
+          </div>
+          <span class="text-[11px] leading-snug text-purple-200/80">
+            Experimental mini-game prototype
+          </span>
+        </a>
+      </div>
+
       <!-- GŁÓWNA ZAWARTOŚĆ -->
       <main class="z-10 my-auto flex w-full max-w-4xl flex-col items-center gap-10 text-center sm:gap-16">
 
-        <!-- Statyczny poboczny przycisk prototypu na środku po prawej -->
-      <a href="https://getneverstop.com/blurroulette" class="fixed right-5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-start gap-1.5 rounded-2xl border border-purple-500/35 bg-[#160a2a]/80 px-4 py-3.5 text-left no-underline shadow-xl lg:flex">
-       
-        <div class="flex items-center gap-2">
-          <svg class="h-4 w-4 shrink-0 text-pink-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span class="text-sm font-bold text-white">
-            Try Blur Roulette
-          </span>
-        </div>
-        <span class="max-w-[165px] text-[11px] leading-snug text-purple-200/80">
-          Experimental mini-game prototype
-        </span>
-      </a>
         <!-- SEKCJA 1 -->
         <section class="flex w-full flex-col items-center">
           <!-- Informacje o platformach -->
@@ -215,7 +265,6 @@
             <span class="font-bold text-pink-300">Early Access:</span> This is an early stage of development. Bugs, rough edges or minor imperfections may occur. Try out the demo first!
           </div>
 
-          
           <!-- Mniejszy przycisk Discord w stylu glassmorphism -->
           <a href="https://discord.gg/nppBYPTSb5" target="_blank" rel="noopener noreferrer" class="purchase-card group inline-flex items-center justify-center gap-2.5 rounded-xl px-5 py-2.5 mb-3 shadow-xl transition-all">
             <div class="rounded-lg border border-purple-500/30 bg-purple-600/30 p-2 text-purple-300 transition group-hover:border-purple-400">
@@ -226,12 +275,26 @@
             <span class="text-base font-bold text-white transition group-hover:text-purple-200">Join Discord</span>
           </a>
 
+          <!-- Telefon: Przycisk View Video Trailer zaraz pod przyciskiem Discord -->
+          <a
+            href="https://youtu.be/2eJfh0Q6SMU"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card group inline-flex items-center justify-center gap-2.5 rounded-xl px-5 py-2.5 shadow-xl transition-all lg:hidden"
+          >
+            <div class="rounded-lg border border-pink-400/30 bg-pink-500/20 p-2 text-pink-300 transition group-hover:border-pink-400">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+            <span class="text-base font-bold text-white transition group-hover:text-pink-200">View Video Trailer</span>
+          </a>
+        </section>
+
         <!-- SEKCJA 2 -->
         <section class="flex w-full flex-col items-center">
           <!-- Napis Free demo available on both platforms -->
           <div class="mb-6 text-xs font-semibold tracking-wider text-purple-200 uppercase sm:text-sm">Free demo available on both platforms</div>
-
-          
 
           <!-- Przyciski / Kafelki zakupowe (Patreon i Itch.io) -->
           <div class="grid w-full max-w-3xl grid-cols-1 gap-6 md:grid-cols-2">
@@ -274,6 +337,44 @@
             </a>
           </div>
         </section>
+
+        <!-- Telefon: Blur Roulette oraz Guide na samym dole -->
+        <div class="flex w-full max-w-md flex-col gap-3 lg:hidden">
+          <a
+            href="https://getneverstop.com/guide"
+            class="glass-card group flex w-full flex-col items-start gap-1 rounded-2xl px-4 py-3.5 text-left no-underline shadow-xl"
+          >
+            <div class="flex items-center gap-2">
+              <svg class="h-4 w-4 shrink-0 text-purple-300 transition group-hover:text-pink-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span class="text-sm font-bold text-white transition group-hover:text-pink-200">
+                Guide
+              </span>
+            </div>
+            <span class="text-[11px] leading-snug text-purple-200/80">
+              Setup, FFmpeg, haptics & formatting
+            </span>
+          </a>
+
+          <a
+            href="https://getneverstop.com/blurroulette"
+            class="glass-card group flex w-full flex-col items-start gap-1 rounded-2xl px-4 py-3.5 text-left no-underline shadow-xl"
+          >
+            <div class="flex items-center gap-2">
+              <svg class="h-4 w-4 shrink-0 text-pink-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="text-sm font-bold text-white">
+                Try Blur Roulette
+              </span>
+            </div>
+            <span class="text-[11px] leading-snug text-purple-200/80">
+              Experimental mini-game prototype
+            </span>
+          </a>
+        </div>
       </main>
 
       <!-- SEKCJA 3 (STOPKA) -->
@@ -283,265 +384,8 @@
       </footer>
     </div>
 
-    <!-- WIDOK 2: Panel Informacyjny / How NeverStop works -->
-    <div id="view-2" class="view-section z-10 hidden min-h-screen w-full flex-col items-center justify-start text-center opacity-0 px-4 py-12 sm:py-16">
-      
-      <!-- Informacja o powrocie na samej górze -->
-      <div id="back-trigger" class="mb-8 flex flex-col items-center gap-1 cursor-pointer transition hover:opacity-80">
-  <svg class="h-5 w-5 animate-bounce text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
-  </svg>
-  <span class="text-xs font-semibold tracking-widest text-purple-300 uppercase">
-    Scroll up (or click) to return to main page
-  </span>
-</div>
-
-      <!-- Główna zawartość widoku -->
-      <div class="w-full max-w-6xl flex flex-col items-center">
-        <!-- Nagłówek główny z gradientem TYLKO na NeverStop -->
-        <h2 class="plain-title mb-6 text-4xl font-extrabold sm:text-6xl tracking-tight">
-          How <span class="brand-title">NeverStop</span> works?
-        </h2>
-
-        <!-- Główny opis -->
-        <div class="glass-card mb-8 w-full rounded-2xl p-6 text-left shadow-2xl sm:p-8">
-          <p class="text-base leading-relaxed font-light text-purple-100 sm:text-lg">
-            NeverStop allows you to build custom sequences from <span class="brand-title font-bold">segments</span>, where each segment can be fully customized. A unique slideshow will then be generated using your own selected photos.
-          </p>
-        </div>
-
-        <!-- Nagłówek sekcji customizacji z gradientem TYLKO na segments -->
-        <h3 class="plain-title mb-6 text-2xl font-bold sm:text-3xl text-left w-full px-2">
-          What can be customized in each <span class="brand-title">segment</span>?
-        </h3>
-
-        <!-- Kafelki z opcjami customizacji w układzie 3 kolumn -->
-        <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 mb-8 text-left">
-          
-          <!-- 1. Rhythm -->
-          <div class="glass-card rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-3 mb-3">
-                <div class="rounded-lg bg-purple-600/30 border border-purple-500/30 p-2 text-purple-300">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                </div>
-                <h4 class="text-lg font-bold text-white">Rhythm</h4>
-              </div>
-              <p class="text-sm text-purple-200/90 font-light leading-relaxed">
-                Slideshow and metronome speed. Features dynamic tempo changes across several types, such as linear growth, bumps, and edges.
-              </p>
-            </div>
-          </div>
-
-          <!-- 2. Image Source Selection -->
-          <div class="glass-card rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-3 mb-3">
-                <div class="rounded-lg bg-purple-600/30 border border-purple-500/30 p-2 text-purple-300">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
-                </div>
-                <h4 class="text-lg font-bold text-white">Image Source</h4>
-              </div>
-              <p class="text-sm text-purple-200/90 font-light leading-relaxed mb-3">
-                Select local photo folders for your custom slideshow generation.
-              </p>
-              <div class="flex items-center gap-2 pt-2 border-t border-purple-500/20">
-                <span class="rounded bg-purple-900/60 border border-purple-700/50 px-1.5 py-0.5 text-[10px] font-semibold text-purple-200 uppercase tracking-wider whitespace-nowrap">Coming Soon</span>
-                <span class="text-xs text-purple-300/80 font-light">Automatic tag-based image fetching mode</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3. Visual Effects -->
-          <div class="glass-card rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-3 mb-3">
-                <div class="rounded-lg bg-purple-600/30 border border-purple-500/30 p-2 text-purple-300">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-                </div>
-                <h4 class="text-lg font-bold text-white">Visual Effects</h4>
-              </div>
-              <p class="text-sm text-purple-200/90 font-light leading-relaxed">
-                Visual effects such as <code class="text-pink-300 bg-purple-950/80 px-1.5 py-0.5 rounded">color shift</code>, <code class="text-pink-300 bg-purple-950/80 px-1.5 py-0.5 rounded">ripple</code>, and <code class="text-pink-300 bg-purple-950/80 px-1.5 py-0.5 rounded">pulse</code>.
-              </p>
-            </div>
-          </div>
-
-          <!-- 4. Fullscreen Effects -->
-          <div class="glass-card rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-3 mb-3">
-                <div class="rounded-lg bg-purple-600/30 border border-purple-500/30 p-2 text-purple-300">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
-                </div>
-                <h4 class="text-lg font-bold text-white">Fullscreen Effects</h4>
-              </div>
-              <p class="text-sm text-purple-200/90 font-light leading-relaxed">
-                Fullscreen overlays including <code class="text-purple-300 bg-purple-950/80 px-1.5 py-0.5 rounded">vignette</code>, <code class="text-purple-300 bg-purple-950/80 px-1.5 py-0.5 rounded">spiral</code>, and <code class="text-purple-300 bg-purple-950/80 px-1.5 py-0.5 rounded">hypnotic rings</code>.
-              </p>
-            </div>
-          </div>
-
-          <!-- 5. Audio Generators -->
-          <div class="glass-card rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-3 mb-3">
-                <div class="rounded-lg bg-purple-600/30 border border-purple-500/30 p-2 text-purple-300">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
-                </div>
-                <h4 class="text-lg font-bold text-white">Audio Generators</h4>
-              </div>
-              <p class="text-sm text-purple-200/90 font-light leading-relaxed">
-                Built-in generators for noise, binaural beats, and isochronic tones.
-              </p>
-            </div>
-          </div>
-
-          <!-- 6. Audio Player -->
-          <div class="glass-card rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-3 mb-3">
-                <div class="rounded-lg bg-purple-600/30 border border-purple-500/30 p-2 text-purple-300">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                </div>
-                <h4 class="text-lg font-bold text-white">Audio Player</h4>
-              </div>
-              <p class="text-sm text-purple-200/90 font-light leading-relaxed">
-                Dedicated player allowing you to load and play custom MP3 files during your sessions.
-              </p>
-            </div>
-          </div>
-
-          <!-- 7. Captions -->
-          <div class="glass-card rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-3 mb-3">
-                <div class="rounded-lg bg-purple-600/30 border border-purple-500/30 p-2 text-purple-300">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-                </div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h4 class="text-lg font-bold text-white">Captions</h4>
-                  <span class="rounded bg-pink-600/40 border border-pink-500/50 px-1.5 py-0.5 text-[10px] font-bold text-pink-200">BETA</span>
-                </div>
-              </div>
-              <p class="text-sm text-purple-200/90 font-light leading-relaxed">
-                Support for triggering custom MP3 tracks synchronized with any chosen caption.
-              </p>
-            </div>
-          </div>
-
-          <!-- 8. Haptics -->
-          <div class="glass-card rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-3 mb-3">
-                <div class="rounded-lg bg-purple-600/30 border border-purple-500/30 p-2 text-purple-300">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                </div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h4 class="text-lg font-bold text-white">Haptics</h4>
-                  <span class="rounded bg-purple-900/60 border border-purple-700/50 px-1.5 py-0.5 text-[10px] font-semibold text-purple-200 uppercase tracking-wider">Coming Soon</span>
-                </div>
-              </div>
-              <p class="text-sm text-purple-200/90 font-light leading-relaxed">
-                Vibration and haptic feedback support for immersive sessions.
-              </p>
-            </div>
-          </div>
-
-          <!-- 9. Duration -->
-          <div class="glass-card rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-3 mb-3">
-                <div class="rounded-lg bg-purple-600/30 border border-purple-500/30 p-2 text-purple-300">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                </div>
-                <h4 class="text-lg font-bold text-white">Duration</h4>
-              </div>
-              <p class="text-sm text-purple-200/90 font-light leading-relaxed">
-                Precise configuration of time duration for each individual segment.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Przyszłość: Drzewko sesji z ikoną drzewa -->
-        <div class="glass-card mb-8 w-full rounded-2xl p-6 text-left shadow-2xl sm:p-8 border-purple-500/40">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="rounded-lg bg-purple-600/30 border border-purple-500/30 p-2 text-purple-300">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-4 4m4-4l4 4M12 9l-6 6m6-6l6 6"/></svg>
-            </div>
-            <h4 class="text-lg font-bold text-white">Future Vision</h4>
-          </div>
-          <p class="text-sm leading-relaxed font-light text-purple-100">
-            In the future, linear session planning will be replaced by a branching tree system with randomized path selection. This will allow for creating dynamic, ever-changing sessions that never get repetitive.
-          </p>
-        </div>
-
-        <!-- Nagłówek Download free demo... w tym samym rozmiarze co About the author -->
-        <h3 class="plain-title mb-6 text-2xl font-bold sm:text-3xl text-center">
-          Download <span class="brand-title">free demo</span> or get a full version here!
-        </h3>
-
-        <!-- Przciski z linkami (Patreon i Itch.io) - wyróżnione -->
-        <div class="grid w-full max-w-3xl grid-cols-1 gap-6 md:grid-cols-2 mb-12">
-          <!-- Patreon Card -->
-          <a href="https://www.patreon.com/cw/NeverStopDev" target="_blank" rel="noopener noreferrer" class="purchase-card group block flex cursor-pointer flex-col justify-between rounded-2xl p-6 text-left shadow-2xl">
-            <div>
-              <div class="mb-3 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <div class="rounded-xl border border-purple-500/30 bg-purple-600/30 p-2.5 text-purple-300 transition group-hover:border-purple-400">
-                    <!-- Oficjalna czytelna ikona Patreon -->
-                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M15.386 0c-4.764 0-8.64 3.861-8.64 8.618 0 4.75 3.876 8.613 8.64 8.613 4.756 0 8.614-3.863 8.614-8.613C24 3.861 20.142 0 15.386 0zM0 24h4.158V0H0v24z"/></svg>
-                  </div>
-                  <h3 class="text-lg font-bold text-white transition group-hover:text-purple-200">Join on Patreon</h3>
-                </div>
-                <span class="rounded-full border border-purple-500/30 bg-purple-600/40 px-3 py-1 text-xs font-bold text-purple-200">$5 / mo</span>
-              </div>
-              <div class="mb-2 text-xs font-semibold text-purple-300">Support & grab current release</div>
-              <p class="text-sm leading-relaxed text-purple-200/90">Keep the downloaded release forever. Includes extra presets, direct developer contact, and voting on future updates.</p>
-            </div>
-          </a>
-
-          <!-- Itch.io Card -->
-          <a href="https://neverstopdev.itch.io/neverstop" target="_blank" rel="noopener noreferrer" class="purchase-card group block flex cursor-pointer flex-col justify-between rounded-2xl p-6 text-left shadow-2xl">
-            <div>
-              <div class="mb-3 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <div class="rounded-xl border border-purple-500/30 bg-purple-600/30 p-2.5 text-purple-300 transition group-hover:border-purple-400">
-                    <!-- Oficjalna poprawna ikona Itch.io (Simple Icons) -->
-                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M3.129 1.338c-1.047.622-3.109 2.991-3.129 3.612v1.029c0 1.304 1.219 2.45 2.57 2.45h1.161c.421 0 .783.332.783.753v.783c0 .542-.482.964-1.024.964H1.61c-.886 0-1.61.723-1.61 1.61v.602c0 1.295 1.18 2.379 2.499 2.379h2.09c.422 0 .753.331.753.753v1.175c0 .542-.422.964-.964.964h-1.054c-.886 0-1.61.723-1.61 1.61v1.174c0 1.392 1.217 2.53 2.62 2.53h1.747c.422 0 .753.331.753.753v1.205c0 1.391 1.247 2.53 2.651 2.53h1.325c.422 0 .753-.331.753-.753v-1.175c0-.421.332-.753.753-.753h5.452c.422 0 .753.332.753.753v1.175c0 .422.331.753.753.753h1.325c1.404 0 2.651-1.139 2.651-2.53v-1.205c0-.422.331-.753.753-.753h1.747c1.403 0 2.62-1.138 2.62-2.53v-1.174c0-.887-.724-1.61-1.61-1.61h-1.054c-.542 0-.964-.422-.964-.964v-1.175c0-.422.331-.753.753-.753h2.09c1.319 0 2.499-1.084 2.499-2.379v-.602c0-.887-.724-1.61-1.61-1.61h-1.356c-.542 0-1.024-.422-1.024-.964v-.783c0-.421.362-.753.783-.753h1.161c1.352 0 2.57-1.146 2.57-2.45v-1.029c-.02-.621-2.082-2.99-3.129-3.612C20.574.652 17.587 0 12 0S3.426.652 3.129 1.338zM8.5 11.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>
-                      </svg>
-                    </div>
-                    <h3 class="text-lg font-bold text-white transition group-hover:text-purple-200">Get on Itch.io</h3>
-                  </div>
-                  <span class="rounded-full border border-purple-500/30 bg-purple-600/40 px-3 py-1 text-xs font-bold text-purple-200">$25 once</span>
-                </div>
-                <div class="mb-2 text-xs font-semibold text-purple-300">Buy once & get lifetime updates</div>
-                <p class="text-sm leading-relaxed text-purple-200/90">Get the full version with lifetime access to all future updates. No recurring subscriptions.</p>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <!-- Sekcja About the author -->
-        <div class="w-full max-w-3xl flex flex-col items-center mb-8">
-          <h3 class="plain-title mb-4 text-2xl font-bold sm:text-3xl text-center">
-            About the <span class="brand-title">author</span>
-          </h3>
-          <div class="glass-card w-full rounded-2xl p-6 text-left shadow-2xl sm:p-8">
-            <p class="text-sm leading-relaxed font-light text-purple-100 sm:text-base mb-3">
-              This is my first fully-fledged software project, developed completely on my own from scratch. Juggling every aspect of creation-from initial architecture and rendering logic to interface design-has been both a massive challenge and an incredible learning experience.
-            </p>
-            <p class="text-sm leading-relaxed font-light text-purple-100 sm:text-base">
-              Every detail is meticulously crafted to ensure the smoothest and most immersive hypnotic sessions possible. Thank you for checking out my work and supporting independent development!
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </div>
+    <!-- WIDOK 2: Panel Informacyjny / How NeverStop works (ładowany przez fetch z details.html) -->
+    <div id="view-2" class="view-section z-10 hidden min-h-screen w-full flex-col items-center justify-start text-center opacity-0 px-4 py-12 sm:py-16"></div>
 
     <!-- Płótno na samym wierzchu tuż przed skryptem -->
     <canvas id="spiral" style="position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none"></canvas>
@@ -563,10 +407,46 @@
   let acc = 0, shown = 0, lastInput = 0;
   let phase = 'idle';            // idle | spin | done | reverse-spin
   let rot = 0, rot0 = 0, spinStart = 0, swapped = false;
+  let detailsLoaded = false;
+  let detailsPromise = null;
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const smooth = t => t * t * (3 - 2 * t);
   const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  function bindBackTrigger() {
+    const backTrigger = document.getElementById('back-trigger');
+    if (backTrigger) {
+      backTrigger.addEventListener('click', () => {
+        triggerReverseTransition();
+      });
+    }
+  }
+
+  function loadDetailsView() {
+    if (detailsLoaded) return Promise.resolve();
+    if (detailsPromise) return detailsPromise;
+
+    detailsPromise = fetch('details.html')
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to load details.html');
+        return res.text();
+      })
+      .then(html => {
+        view2.innerHTML = html;
+        detailsLoaded = true;
+        bindBackTrigger();
+      })
+      .catch(err => {
+        console.error(err);
+        detailsPromise = null;
+      });
+
+    return detailsPromise;
+  }
+
+  // Pobierz treść drugiego widoku w tle od razu po wejściu na stronę
+  loadDetailsView();
 
   function resize() {
     const d = window.devicePixelRatio || 1;
@@ -619,7 +499,7 @@
     ctx.restore();
   }
 
-  function showView2() {
+  function revealView2() {
     view1.classList.add('hidden');
     view2.classList.remove('hidden');
     view2.style.display = 'flex';
@@ -632,8 +512,19 @@
     });
   }
 
+  function showView2() {
+    if (detailsLoaded) {
+      revealView2();
+    } else {
+      loadDetailsView().then(() => {
+        revealView2();
+      });
+    }
+  }
+
   function triggerTransitionToView2() {
     if (phase !== 'idle') return;
+    loadDetailsView();
     phase = 'spin';
     spinStart = performance.now();
     rot0 = rot;
@@ -659,6 +550,7 @@
       drawSpiral(MAX_TWIST * smooth(shown), alpha, rot);
 
       if (acc >= THRESH && shown > 0.985) {
+        loadDetailsView();
         phase = 'spin';
         spinStart = now;
         rot0 = rot;
@@ -763,11 +655,6 @@
   // Kliknięcie w stopkę (Widok 1) - natychmiastowe przejście
   document.getElementById('footer-trigger').addEventListener('click', () => {
     triggerTransitionToView2();
-  });
-
-  // Kliknięcie w nagłówek (Widok 2) - natychmiastowy powrót
-  document.getElementById('back-trigger').addEventListener('click', () => {
-    triggerReverseTransition();
   });
 </script>
   </body>

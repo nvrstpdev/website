@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeverStop - Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+      body {
+        font-family: 'Outfit', sans-serif;
+        background-color: #0f0323;
+        color: #ffffff;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+      }
+
+      @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes gradient-shift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      .hypno-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; overflow: hidden; pointer-events: none; background: #0f0323; }
+      .hypno-rays {
+        position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+        background: repeating-conic-gradient(from 0deg, #3b0764 0deg 10deg, #1e0b36 10deg 20deg);
+        animation: spin-slow 90s linear infinite;
+      }
+      .vignette-overlay {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at center, rgba(216, 180, 254, 0.25) 0%, rgba(76, 29, 149, 0.15) 35%, rgba(15, 3, 35, 0.85) 80%, rgba(5, 1, 15, 0.98) 100%);
+        pointer-events: none;
+      }
+
+      .brand-title {
+        font-family: 'Syne', sans-serif;
+        background: linear-gradient(135deg, #ffffff 0%, #f472b6 25%, #c084fc 50%, #9333ea 75%, #ffffff 100%);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 60px rgba(168, 85, 247, 0.45);
+        animation: gradient-shift 8s ease infinite;
+      }
+      .plain-title { font-family: 'Syne', sans-serif; color: #ffffff; }
+
+      .glass-card {
+        background: rgba(22, 10, 42, 0.4);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(168, 85, 247, 0.25);
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      /* Rozwijane okienka */
+      .acc-item { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+      .acc-item:hover,
+      .acc-item.is-open { border-color: rgba(168, 85, 247, 0.7); }
+      .acc-item.is-open { box-shadow: 0 15px 35px -10px rgba(168, 85, 247, 0.35); }
+
+      .acc-trigger { cursor: pointer; background: none; border: 0; color: inherit; font: inherit; text-align: left; width: 100%; }
+      .acc-trigger:focus-visible { outline: 2px solid #f472b6; outline-offset: -2px; border-radius: 1rem; }
+      .acc-chevron { transition: transform 0.35s ease; }
+      .is-open > .acc-trigger .acc-chevron { transform: rotate(180deg); }
+
+      /* Płynne rozwijanie bez znajomości wysokości */
+      .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s ease; }
+      .is-open > .acc-panel { grid-template-rows: 1fr; }
+      .acc-panel > .acc-inner { overflow: hidden; min-height: 0; }
+
+      /* Zagnieżdżone okienka */
+      .acc-nested {
+        background: rgba(45, 15, 85, 0.45);
+        border: 1px solid rgba(168, 85, 247, 0.25);
+        transition: border-color 0.3s ease;
+      }
+      .acc-nested:hover, .acc-nested.is-open { border-color: rgba(244, 114, 182, 0.55); }
+
+      .code-block {
+        background: rgba(5, 1, 15, 0.7);
+        border: 1px solid rgba(168, 85, 247, 0.25);
+        overflow-x: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hypno-rays, .brand-title { animation: none; }
+        .acc-panel, .acc-chevron { transition: none; }
+      }
+    </style>
+  </head>
+  <body class="flex min-h-screen flex-col items-center selection:bg-purple-600 selection:text-white">
+
+    <div class="hypno-bg">
+      <div class="hypno-rays"></div>
+      <div class="vignette-overlay"></div>
+    </div>
+
+    <div class="z-10 flex min-h-screen w-full flex-col items-center px-4 py-8 sm:px-12 sm:py-12">
+
+      <!-- Powrót na stronę główną -->
+      <a href="https://getneverstop.com" class="mb-8 flex flex-col items-center gap-1 no-underline transition hover:opacity-80">
+        <svg class="h-5 w-5 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+        <span class="text-xs font-semibold tracking-widest text-purple-300 uppercase">Back to main page</span>
+      </a>
+
+      <main class="flex w-full max-w-4xl flex-col items-center">
+        <h1 class="plain-title mb-4 text-center text-4xl font-extrabold tracking-tight sm:text-6xl">
+          <span class="brand-title">NeverStop</span> Guide
+        </h1>
+        <p class="mb-10 max-w-2xl text-center text-base leading-relaxed font-light text-purple-100 sm:text-xl">
+          Everything you need to get set up and running.
+        </p>
+
+        <div class="flex w-full flex-col gap-4 text-left">
+
+          <!-- 1. START -->
+          <section class="acc-item glass-card rounded-2xl shadow-2xl">
+            <button class="acc-trigger flex items-center justify-between gap-4 p-5 sm:p-6" aria-expanded="false" aria-controls="panel-start" id="trigger-start">
+              <span class="text-lg font-bold text-white sm:text-2xl plain-title">Start</span>
+              <svg class="acc-chevron h-5 w-5 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="acc-panel" id="panel-start" role="region" aria-labelledby="trigger-start">
+              <div class="acc-inner">
+                <div class="px-5 pb-6 sm:px-6">
+                  <p class="mb-3 text-sm leading-relaxed font-light text-purple-100 sm:text-base">
+                    Getting started with <strong class="font-semibold text-white">NeverStop</strong> takes just a few simple steps:
+                  </p>
+                  <ol class="list-decimal space-y-2.5 pl-5 text-sm leading-relaxed font-light text-purple-100 sm:text-base">
+                    <li>
+                      <strong class="font-semibold text-white">Upload your media:</strong> Import the images and videos you want to use in your session.
+                    </li>
+                    <li>
+                      <strong class="font-semibold text-white">Check the settings:</strong> Configure display and performance options to match your setup, such as <strong class="font-semibold text-white">Grid Mode</strong>, <strong class="font-semibold text-white">FPS Limit</strong>, <strong class="font-semibold text-white">VSync</strong>, and <strong class="font-semibold text-white">Resolution</strong>.
+                    </li>
+                    <li>
+                      <strong class="font-semibold text-white">Choose or create a sequence:</strong> Pick one of the ready-made sequences and customize it to your liking, or build your own sequence from scratch.
+                    </li>
+                    <li>
+                      <strong class="font-semibold text-white">Fine-tune optional features:</strong> Open the settings for the <strong class="font-semibold text-white">metronome</strong>, <strong class="font-semibold text-white">captions</strong>, and <strong class="font-semibold text-white">haptics</strong> if you want to include them in your session.
+                    </li>
+                    <li>
+                      <strong class="font-semibold text-white">Press Start and enjoy!</strong>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. FFMPEG INSTALLATION -->
+          <section class="acc-item glass-card rounded-2xl shadow-2xl">
+            <button class="acc-trigger flex items-center justify-between gap-4 p-5 sm:p-6" aria-expanded="false" aria-controls="panel-ffmpeg" id="trigger-ffmpeg">
+              <span class="text-lg font-bold text-white sm:text-2xl plain-title">FFmpeg installation</span>
+              <svg class="acc-chevron h-5 w-5 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="acc-panel" id="panel-ffmpeg" role="region" aria-labelledby="trigger-ffmpeg">
+              <div class="acc-inner">
+                <div class="flex flex-col gap-3 px-5 pb-6 sm:px-6">
+                  <p class="text-sm leading-relaxed font-light text-purple-100 sm:text-base">
+                    NeverStop uses <strong class="font-semibold text-white">FFmpeg</strong> behind the scenes to process, encode, and render video and audio files. Choose your operating system below and follow the steps to install it.
+                  </p>
+                  <p class="mb-1 rounded-lg border border-pink-400/30 bg-pink-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-pink-200 sm:text-sm">
+                    <strong class="font-semibold text-white">Important:</strong> After installing FFmpeg, completely close and <strong class="font-semibold text-white">restart NeverStop</strong> so the app can detect the new installation.
+                  </p>
+
+                  <!-- Windows -->
+                  <div class="acc-nested rounded-xl">
+                    <button class="acc-trigger flex items-center justify-between gap-3 px-4 py-3.5" aria-expanded="false" aria-controls="panel-windows" id="trigger-windows">
+                      <span class="flex items-center gap-3">
+                        <svg class="h-4 w-4 shrink-0 text-purple-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.62L24 0v11.4h-13.051M0 12.75h9.75v9.45L0 20.85M10.949 12.75H24V24l-13.051-1.851z" /></svg>
+                        <span class="text-base font-semibold text-white">Windows</span>
+                      </span>
+                      <svg class="acc-chevron h-4 w-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="acc-panel" id="panel-windows" role="region" aria-labelledby="trigger-windows">
+                      <div class="acc-inner">
+                        <div class="px-4 pb-4">
+                          <p class="mb-3 text-sm leading-relaxed font-light text-purple-100">
+                            Windows 10 and Windows 11 include a built-in package manager called <strong class="font-semibold text-white">winget</strong>, which installs FFmpeg and configures it automatically. Follow these steps:
+                          </p>
+                          <ol class="mb-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed font-light text-purple-100">
+                            <li>
+                              <strong class="font-semibold text-white">Open the terminal:</strong> Right-click the <strong class="font-semibold text-white">Start</strong> button (Windows icon on your taskbar) and select <strong class="font-semibold text-white">Terminal</strong>, <strong class="font-semibold text-white">Windows PowerShell</strong>, or <strong class="font-semibold text-white">Command Prompt</strong>. Alternatively, press <kbd class="rounded border border-purple-400/30 bg-purple-950/80 px-1.5 py-0.5 text-xs font-semibold text-purple-200">Win</kbd> + <kbd class="rounded border border-purple-400/30 bg-purple-950/80 px-1.5 py-0.5 text-xs font-semibold text-purple-200">S</kbd>, type <code class="text-purple-200">cmd</code>, and press <kbd class="rounded border border-purple-400/30 bg-purple-950/80 px-1.5 py-0.5 text-xs font-semibold text-purple-200">Enter</kbd>.
+                            </li>
+                            <li>
+                              <strong class="font-semibold text-white">Run the installation command:</strong> Copy the command below, paste it into the black/blue terminal window (you can right-click inside the window to paste), and press <kbd class="rounded border border-purple-400/30 bg-purple-950/80 px-1.5 py-0.5 text-xs font-semibold text-purple-200">Enter</kbd>:
+                            </li>
+                          </ol>
+                          <pre class="code-block mb-3 rounded-lg p-3 text-xs text-purple-100 sm:text-sm"><code>winget install ffmpeg</code></pre>
+                          <ol start="3" class="list-decimal space-y-2 pl-5 text-sm leading-relaxed font-light text-purple-100">
+                            <li>
+                              <strong class="font-semibold text-white">Accept prompts if asked:</strong> If the terminal asks you to agree to the source or license terms (<code class="text-purple-200">[Y] Yes / [N] No</code>), type <code class="text-purple-200">Y</code> and press <kbd class="rounded border border-purple-400/30 bg-purple-950/80 px-1.5 py-0.5 text-xs font-semibold text-purple-200">Enter</kbd>. Wait until the download and installation finish.
+                            </li>
+                            <li>
+                              <strong class="font-semibold text-white">Restart NeverStop:</strong> Close the terminal window, then completely quit and reopen <strong class="font-semibold text-white">NeverStop</strong> for the changes to take effect.
+                            </li>
+                          </ol>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Linux -->
+                  <div class="acc-nested rounded-xl">
+                    <button class="acc-trigger flex items-center justify-between gap-3 px-4 py-3.5" aria-expanded="false" aria-controls="panel-linux" id="trigger-linux">
+                      <span class="flex items-center gap-3">
+                        <svg class="h-4 w-4 shrink-0 text-pink-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.251-2.413 2.388-2.713 3.608-.321 1.302.226 2.503.758 3.314.18.274.342.494.455.636-.232.39-.544.918-.687 1.36-.232.717.07 1.564.864 1.883.627.252 1.38.062 1.946-.355.473-.349.874-.82 1.186-1.254.636.228 1.335.352 2.083.352.748 0 1.447-.124 2.083-.352.312.434.713.905 1.186 1.254.566.417 1.319.607 1.946.355.794-.319 1.096-1.166.864-1.883-.143-.442-.455-.97-.687-1.36.113-.142.275-.362.455-.636.532-.811 1.079-2.012.758-3.314-.3-1.22-1.828-2.357-2.713-3.608-.75-1.067-.974-1.928-1.05-3.02-.065-1.491 1.056-5.965-3.17-6.298-.165-.013-.325-.021-.48-.021zm-2.36 6.723c.357 0 .647.376.647.84 0 .464-.29.84-.647.84-.358 0-.648-.376-.648-.84 0-.464.29-.84.648-.84zm4.712 0c.358 0 .648.376.648.84 0 .464-.29.84-.648.84-.357 0-.647-.376-.647-.84 0-.464.29-.84.647-.84zm-2.356 2.13c.882 0 1.598.442 1.598.988 0 .546-.716.988-1.598.988-.883 0-1.599-.442-1.599-.988 0-.546.716-.988 1.599-.988z" /></svg>
+                        <span class="text-base font-semibold text-white">Linux</span>
+                      </span>
+                      <svg class="acc-chevron h-4 w-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="acc-panel" id="panel-linux" role="region" aria-labelledby="trigger-linux">
+                      <div class="acc-inner">
+                        <div class="flex flex-col gap-2.5 px-4 pb-4">
+                          <p class="text-sm leading-relaxed font-light text-purple-100">
+                            Open your terminal and select your distribution below to install FFmpeg via your system package manager. Remember to <strong class="font-semibold text-white">restart NeverStop</strong> once the installation completes.
+                          </p>
+
+                          <!-- Ubuntu / Debian -->
+                          <div class="acc-nested rounded-lg">
+                            <button class="acc-trigger flex items-center justify-between gap-3 px-4 py-3" aria-expanded="false" aria-controls="panel-debian" id="trigger-debian">
+                              <span class="text-sm font-semibold text-white sm:text-base">Ubuntu / Debian</span>
+                              <svg class="acc-chevron h-4 w-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="acc-panel" id="panel-debian" role="region" aria-labelledby="trigger-debian">
+                              <div class="acc-inner">
+                                <div class="px-4 pb-4">
+                                  <p class="mb-3 text-sm leading-relaxed font-light text-purple-100">
+                                    Update your package list and install FFmpeg using <code class="text-purple-200">apt</code> (works on Ubuntu, Debian, Linux Mint, Pop!_OS, etc.), then restart NeverStop:
+                                  </p>
+                                  <pre class="code-block rounded-lg p-3 text-xs text-purple-100 sm:text-sm"><code>sudo apt update
+sudo apt install ffmpeg</code></pre>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Fedora -->
+                          <div class="acc-nested rounded-lg">
+                            <button class="acc-trigger flex items-center justify-between gap-3 px-4 py-3" aria-expanded="false" aria-controls="panel-fedora" id="trigger-fedora">
+                              <span class="text-sm font-semibold text-white sm:text-base">Fedora</span>
+                              <svg class="acc-chevron h-4 w-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="acc-panel" id="panel-fedora" role="region" aria-labelledby="trigger-fedora">
+                              <div class="acc-inner">
+                                <div class="px-4 pb-4">
+                                  <p class="mb-3 text-sm leading-relaxed font-light text-purple-100">
+                                    Install FFmpeg using <code class="text-purple-200">dnf</code> (requires the <strong class="font-semibold text-white">RPM Fusion Free</strong> repository enabled), then restart NeverStop:
+                                  </p>
+                                  <pre class="code-block rounded-lg p-3 text-xs text-purple-100 sm:text-sm"><code>sudo dnf install ffmpeg</code></pre>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Arch -->
+                          <div class="acc-nested rounded-lg">
+                            <button class="acc-trigger flex items-center justify-between gap-3 px-4 py-3" aria-expanded="false" aria-controls="panel-arch" id="trigger-arch">
+                              <span class="text-sm font-semibold text-white sm:text-base">Arch / Manjaro</span>
+                              <svg class="acc-chevron h-4 w-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="acc-panel" id="panel-arch" role="region" aria-labelledby="trigger-arch">
+                              <div class="acc-inner">
+                                <div class="px-4 pb-4">
+                                  <p class="mb-3 text-sm leading-relaxed font-light text-purple-100">
+                                    Install FFmpeg from the official repositories using <code class="text-purple-200">pacman</code> (works on Arch Linux, Manjaro, EndeavourOS, etc.), then restart NeverStop:
+                                  </p>
+                                  <pre class="code-block rounded-lg p-3 text-xs text-purple-100 sm:text-sm"><code>sudo pacman -S ffmpeg</code></pre>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- openSUSE -->
+                          <div class="acc-nested rounded-lg">
+                            <button class="acc-trigger flex items-center justify-between gap-3 px-4 py-3" aria-expanded="false" aria-controls="panel-suse" id="trigger-suse">
+                              <span class="text-sm font-semibold text-white sm:text-base">openSUSE</span>
+                              <svg class="acc-chevron h-4 w-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="acc-panel" id="panel-suse" role="region" aria-labelledby="trigger-suse">
+                              <div class="acc-inner">
+                                <div class="px-4 pb-4">
+                                  <p class="mb-3 text-sm leading-relaxed font-light text-purple-100">
+                                    Install FFmpeg using <code class="text-purple-200">zypper</code> (on openSUSE Tumbleweed or Leap), then restart NeverStop:
+                                  </p>
+                                  <pre class="code-block rounded-lg p-3 text-xs text-purple-100 sm:text-sm"><code>sudo zypper install ffmpeg</code></pre>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. HAPTICS -->
+          <section class="acc-item glass-card rounded-2xl shadow-2xl">
+            <button class="acc-trigger flex items-center justify-between gap-4 p-5 sm:p-6" aria-expanded="false" aria-controls="panel-haptics" id="trigger-haptics">
+              <span class="text-lg font-bold text-white sm:text-2xl plain-title">Haptics</span>
+              <svg class="acc-chevron h-5 w-5 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="acc-panel" id="panel-haptics" role="region" aria-labelledby="trigger-haptics">
+              <div class="acc-inner">
+                <div class="px-5 pb-6 sm:px-6">
+                  <p class="mb-3 text-sm leading-relaxed font-light text-purple-100 sm:text-base">
+                    NeverStop connects to haptic devices using <a href="https://intiface.com/central/" target="_blank" rel="noopener noreferrer" class="font-semibold text-pink-300 underline decoration-pink-400/50 underline-offset-4 transition hover:text-pink-200">Intiface Central</a>. Follow these steps to set up your connection:
+                  </p>
+                  <ol class="mb-4 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed font-light text-purple-100 sm:text-base">
+                    <li>
+                      <strong class="font-semibold text-white">Download and install Intiface Central:</strong> Get the app from <a href="https://intiface.com/central/" target="_blank" rel="noopener noreferrer" class="font-semibold text-pink-300 underline decoration-pink-400/50 underline-offset-4 transition hover:text-pink-200">intiface.com/central</a> and launch it on your device.
+                    </li>
+                    <li>
+                      <strong class="font-semibold text-white">Keep the default port:</strong> In Intiface Central's settings, <strong class="font-semibold text-white">do not change the default port</strong> (leave it on the default <code class="text-purple-200">12345</code>). NeverStop expects this port by default to establish the connection.
+                    </li>
+                    <li>
+                      <strong class="font-semibold text-white">Connect your device:</strong> Enable Bluetooth (or plug in your USB dongle/cable), press the big <strong class="font-semibold text-white">Start Server</strong> button in Intiface Central, and turn on your haptic device so it pairs and appears under the <strong class="font-semibold text-white">Devices</strong> tab.
+                    </li>
+<li>
+                      <strong class="font-semibold text-white">Start the intiface server</strong> Press the <strong class="font-semibold text-white">big purple play button</strong> in intiface app
+                    </li>
+                    <li>
+                      <strong class="font-semibold text-white">Link with NeverStop:</strong> Open the <strong class="font-semibold text-white">Haptics</strong> settings in NeverStop and click <strong class="font-semibold text-white">Use haptics</strong>.
+                    </li>
+                  </ol>
+                  <p class="rounded-lg border border-purple-400/30 bg-purple-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-purple-100 sm:text-sm">
+                    <strong class="font-semibold text-pink-300">Early Access Note:</strong> Haptics support should work with all devices supported by Intiface Central / Buttplug.io, however this feature is currently in <strong class="font-semibold text-white">Early Access</strong> and still requires more testing.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. CAPTIONS TEXT FORMATTING -->
+          <section class="acc-item glass-card rounded-2xl shadow-2xl">
+            <button class="acc-trigger flex items-center justify-between gap-4 p-5 sm:p-6" aria-expanded="false" aria-controls="panel-captions" id="trigger-captions">
+              <span class="text-lg font-bold text-white sm:text-2xl plain-title">Captions text formatting</span>
+              <svg class="acc-chevron h-5 w-5 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="acc-panel" id="panel-captions" role="region" aria-labelledby="trigger-captions">
+              <div class="acc-inner">
+                <div class="flex flex-col gap-2.5 px-5 pb-6 sm:px-6">
+                  <p class="mb-1 text-sm leading-relaxed font-light text-purple-100 sm:text-base">
+                    NeverStop runs on Unity and supports <strong class="font-semibold text-white">Rich Text tags</strong> inside your captions. You can combine multiple tags together to style specific words or whole lines. Expand any category below to see available tags:
+                  </p>
+
+                  <!-- Basic Styles -->
+                  <div class="acc-nested rounded-xl">
+                    <button class="acc-trigger flex items-center justify-between gap-3 px-4 py-3" aria-expanded="false" aria-controls="panel-cap-basic" id="trigger-cap-basic">
+                      <span class="text-sm font-semibold text-white sm:text-base">Bold, Italic, Underline & Strikethrough</span>
+                      <svg class="acc-chevron h-4 w-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="acc-panel" id="panel-cap-basic" role="region" aria-labelledby="trigger-cap-basic">
+                      <div class="acc-inner">
+                        <div class="px-4 pb-4">
+                          <p class="mb-2.5 text-sm leading-relaxed font-light text-purple-100">
+                            Wrap any text with these tags to change its basic font emphasis:
+                          </p>
+                          <pre class="code-block rounded-lg p-3 text-xs leading-relaxed text-purple-100 sm:text-sm"><code>&lt;b&gt;Bold text&lt;/b&gt;
+&lt;i&gt;Italic text&lt;/i&gt;
+&lt;u&gt;Underlined text&lt;/u&gt;
+&lt;s&gt;Strikethrough text&lt;/s&gt;
+&lt;b&gt;&lt;i&gt;Bold and italic combined&lt;/i&gt;&lt;/b&gt;</code></pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Color & Transparency -->
+                  <div class="acc-nested rounded-xl">
+                    <button class="acc-trigger flex items-center justify-between gap-3 px-4 py-3" aria-expanded="false" aria-controls="panel-cap-color" id="trigger-cap-color">
+                      <span class="text-sm font-semibold text-white sm:text-base">Colors & Opacity (Alpha)</span>
+                      <svg class="acc-chevron h-4 w-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="acc-panel" id="panel-cap-color" role="region" aria-labelledby="trigger-cap-color">
+                      <div class="acc-inner">
+                        <div class="px-4 pb-4">
+                          <p class="mb-2.5 text-sm leading-relaxed font-light text-purple-100">
+                            Change text color using standard color names (<code class="text-purple-200">red</code>, <code class="text-purple-200">cyan</code>, <code class="text-purple-200">yellow</code>, <code class="text-purple-200">magenta</code>, <code class="text-purple-200">white</code>, <code class="text-purple-200">black</code>, etc.) or any HEX code (including optional 2-digit transparency at the end):
+                          </p>
+                          <pre class="code-block rounded-lg p-3 text-xs leading-relaxed text-purple-100 sm:text-sm"><code>&lt;color=#f472b6&gt;Pink HEX color&lt;/color&gt;
+&lt;color=#c084fc80&gt;50% transparent purple&lt;/color&gt;
+&lt;color="yellow"&gt;Named color&lt;/color&gt;
+&lt;alpha=#66&gt;Change only text opacity&lt;/alpha&gt;</code></pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Size & Alignment -->
+                  <div class="acc-nested rounded-xl">
+                    <button class="acc-trigger flex items-center justify-between gap-3 px-4 py-3" aria-expanded="false" aria-controls="panel-cap-size" id="trigger-cap-size">
+                      <span class="text-sm font-semibold text-white sm:text-base">Font Size & Alignment</span>
+                      <svg class="acc-chevron h-4 w-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="acc-panel" id="panel-cap-size" role="region" aria-labelledby="trigger-cap-size">
+                      <div class="acc-inner">
+                        <div class="px-4 pb-4">
+                          <p class="mb-2.5 text-sm leading-relaxed font-light text-purple-100">
+                            Scale text using exact pixel values, relative adjustments (<code class="text-purple-200">+</code> / <code class="text-purple-200">-</code>), or percentages, and override line alignment:
+                          </p>
+                          <pre class="code-block rounded-lg p-3 text-xs leading-relaxed text-purple-100 sm:text-sm"><code>&lt;size=48&gt;Exact 48px size&lt;/size&gt;
+&lt;size=+12&gt;12px larger than base&lt;/size&gt;
+&lt;size=150%&gt;150% larger text&lt;/size&gt;
+&lt;align="left"&gt;Left aligned line&lt;/align&gt;
+&lt;align="center"&gt;Centered line&lt;/align&gt;
+&lt;align="right"&gt;Right aligned line&lt;/align&gt;</code></pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Letter Case & Spacing -->
+                  <div class="acc-nested rounded-xl">
+                    <button class="acc-trigger flex items-center justify-between gap-3 px-4 py-3" aria-expanded="false" aria-controls="panel-cap-case" id="trigger-cap-case">
+                      <span class="text-sm font-semibold text-white sm:text-base">Letter Case, Spacing & Super/Subscript</span>
+                      <svg class="acc-chevron h-4 w-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="acc-panel" id="panel-cap-case" role="region" aria-labelledby="trigger-cap-case">
+                      <div class="acc-inner">
+                        <div class="px-4 pb-4">
+                          <p class="mb-2.5 text-sm leading-relaxed font-light text-purple-100">
+                            Transform capitalization, adjust character/line spacing, or raise/lower characters:
+                          </p>
+                          <pre class="code-block rounded-lg p-3 text-xs leading-relaxed text-purple-100 sm:text-sm"><code>&lt;uppercase&gt;all uppercase letters&lt;/uppercase&gt;
+&lt;lowercase&gt;ALL LOWERCASE LETTERS&lt;/lowercase&gt;
+&lt;smallcaps&gt;Small Caps Style&lt;/smallcaps&gt;
+&lt;cspace=0.2em&gt;Wider letter spacing&lt;/cspace&gt;
+&lt;line-height=140%&gt;Taller line spacing&lt;/line-height&gt;
+Normal&lt;sup&gt;superscript&lt;/sup&gt; and &lt;sub&gt;subscript&lt;/sub&gt;</code></pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Highlights, Rotation & Line Breaks -->
+                  <div class="acc-nested rounded-xl">
+                    <button class="acc-trigger flex items-center justify-between gap-3 px-4 py-3" aria-expanded="false" aria-controls="panel-cap-extra" id="trigger-cap-extra">
+                      <span class="text-sm font-semibold text-white sm:text-base">Highlights, Rotation & Line Breaks</span>
+                      <svg class="acc-chevron h-4 w-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="acc-panel" id="panel-cap-extra" role="region" aria-labelledby="trigger-cap-extra">
+                      <div class="acc-inner">
+                        <div class="px-4 pb-4">
+                          <p class="mb-2.5 text-sm leading-relaxed font-light text-purple-100">
+                            Add background marker highlights, tilt characters, prevent awkward word wrapping, or force manual line breaks:
+                          </p>
+                          <pre class="code-block rounded-lg p-3 text-xs leading-relaxed text-purple-100 sm:text-sm"><code>&lt;mark=#9333ea66&gt;Highlighted text background&lt;/mark&gt;
+&lt;rotate="15"&gt;Tilted characters&lt;/rotate&gt;
+&lt;nobr&gt;Keep these words on one line&lt;/nobr&gt;
+First line&lt;br&gt;Second line</code></pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <div class="mt-10 flex flex-col items-center gap-4 text-center">
+          <p class="text-sm font-light tracking-wide text-purple-200/75 sm:text-base">
+            More guides will be added soon!
+          </p>
+          <p class="max-w-md text-sm leading-relaxed font-light text-purple-100/90">
+            Need help with anything or have questions? Feel free to join our Discord — I'll be happy to help!
+          </p>
+          <a
+            href="https://discord.gg/nppBYPTSb5"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 rounded-full border border-purple-400/40 bg-purple-600/30 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-950/50 backdrop-blur-md transition hover:border-pink-400/70 hover:bg-purple-600/50 hover:shadow-purple-500/25"
+          >
+            <svg class="h-5 w-5 text-purple-200" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+            </svg>
+            <span>Join Discord</span>
+          </a>
+        </div>
+      </main>
+
+      <footer class="mt-auto pt-12 text-center text-xs font-medium tracking-widest text-purple-300/70 uppercase">
+        NeverStop
+      </footer>
+    </div>
+
+    <script>
+      // Każdy przycisk .acc-trigger otwiera/zamyka swój panel (działa też dla zagnieżdżonych)
+      document.querySelectorAll('.acc-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const open = item.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
+    </script>
+  </body>
+</html>
