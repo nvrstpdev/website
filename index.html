@@ -141,6 +141,19 @@
           box-shadow: 0 0 36px -2px rgba(244, 114, 182, 0.65), 0 18px 38px -8px rgba(168, 85, 247, 0.5);
       }
 
+      /* Przycisk do wersji Free (Itch.io) */
+      .free-btn {
+          background: linear-gradient(135deg, #f472b6 0%, #c084fc 50%, #9333ea 100%);
+          box-shadow: 0 8px 24px -6px rgba(244, 114, 182, 0.55);
+          transition: all 0.3s ease;
+          text-decoration: none;
+      }
+
+      .free-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 12px 28px -6px rgba(244, 114, 182, 0.75);
+      }
+
       .view-section {
           transition: opacity 0.5s ease, transform 0.5s ease;
       }
@@ -154,40 +167,94 @@
       <div class="vignette-overlay"></div>
     </div>
 
+    <!-- Latest release watermark (prawy górny róg) -->
+    <div class="pointer-events-none fixed right-4 top-4 z-30 text-right text-[10px] font-semibold tracking-[0.18em] text-purple-200/50 uppercase select-none [text-shadow:0_1px_10px_rgba(0,0,0,0.65)] sm:right-6 sm:top-5 sm:text-xs">
+      Latest release: 0.7.0; 1.1.2027
+    </div>
+
     <!-- WIDOK 1: Główna strona -->
     <div id="view-1" class="flex min-h-screen w-full flex-col items-center justify-between px-4 py-8 sm:p-12">
 
-      <!-- PC: Duże okienko View Video Trailer po lewej stronie -->
-      <a
-        href="https://youtu.be/2eJfh0Q6SMU"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="trailer-gradient-card group fixed left-5 top-1/2 z-20 hidden w-64 -translate-y-1/2 flex-col gap-3 rounded-2xl p-4 text-left lg:flex"
-      >
-        <div class="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border border-purple-300/25 bg-gradient-to-br from-purple-900/75 via-[#250b47] to-[#0f0323]">
-          <div class="flex h-12 w-12 items-center justify-center rounded-full border border-pink-300/60 bg-pink-500/30 text-white shadow-lg transition duration-300 group-hover:scale-110 group-hover:bg-pink-500/45">
-            <svg class="ml-0.5 h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 5v14l11-7z" />
-            </svg>
+      <!-- PC: Okienka Video Trailer i Video Showcase po lewej stronie -->
+      <div class="fixed left-5 top-1/2 z-20 hidden w-52 -translate-y-1/2 flex-col gap-2.5 lg:flex">
+        <!-- Video Trailer z osadzonym playerem YouTube -->
+        <div class="trailer-gradient-card group flex flex-col gap-2 rounded-xl p-3 text-left">
+          <div class="relative aspect-video w-full overflow-hidden rounded-lg border border-purple-300/25 bg-black/60">
+            <iframe
+              class="absolute inset-0 h-full w-full"
+              src="https://www.youtube.com/embed/2eJfh0Q6SMU"
+              title="NeverStop Video Trailer"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
           </div>
-          <span class="absolute bottom-2 right-2 rounded bg-black/65 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-purple-200 uppercase">
-            YouTube
-          </span>
+          <div class="flex flex-col gap-0.5">
+            <a
+              href="https://youtu.be/2eJfh0Q6SMU"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm font-bold text-white transition hover:text-pink-200"
+            >
+              Video Trailer
+            </a>
+            <a
+              href="https://youtu.be/2eJfh0Q6SMU"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-[10px] leading-snug text-purple-200/85 transition hover:text-pink-200"
+            >
+              Watch on YouTube
+              <svg class="h-2.5 w-2.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8" />
+              </svg>
+            </a>
+          </div>
         </div>
-        <div class="flex flex-col gap-1">
-          <span class="text-base font-bold text-white transition group-hover:text-pink-200">
-            View Video Trailer
-          </span>
-          <span class="text-xs leading-snug text-purple-200/85">
-            Watch the official NeverStop trailer on YouTube
-          </span>
+
+        <!-- Video Showcase z osadzonym playerem YouTube -->
+        <div class="trailer-gradient-card group flex flex-col gap-2 rounded-xl p-3 text-left">
+          <div class="relative aspect-video w-full overflow-hidden rounded-lg border border-purple-300/25 bg-black/60">
+            <iframe
+              class="absolute inset-0 h-full w-full"
+              src="https://www.youtube.com/embed/a_9RwGieBh0"
+              title="NeverStop Video Showcase"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <a
+              href="https://youtu.be/a_9RwGieBh0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm font-bold text-white transition hover:text-pink-200"
+            >
+              Video Showcase
+            </a>
+            <a
+              href="https://youtu.be/a_9RwGieBh0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-[10px] leading-snug text-purple-200/85 transition hover:text-pink-200"
+            >
+              Watch on YouTube
+              <svg class="h-2.5 w-2.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8" />
+              </svg>
+            </a>
+          </div>
         </div>
-      </a>
+      </div>
 
       <!-- PC: Przyciski Guide (nad Blur Roulette) oraz Try Blur Roulette po prawej stronie -->
       <div class="fixed right-5 top-1/2 z-20 hidden w-56 -translate-y-1/2 flex-col gap-3 lg:flex">
         <a
-          href="https://getneverstop.com/guide"
+          href="guide/"
+          data-spiral-nav
           class="group flex w-full flex-col items-start gap-1.5 rounded-2xl border border-purple-500/35 bg-[#160a2a]/80 px-4 py-3.5 text-left no-underline shadow-xl backdrop-blur-md transition hover:border-pink-400/70"
         >
           <div class="flex items-center gap-2">
@@ -204,7 +271,8 @@
         </a>
 
         <a
-          href="https://getneverstop.com/blurroulette"
+          href="blurroulette/"
+          data-spiral-nav
           class="group flex w-full flex-col items-start gap-1.5 rounded-2xl border border-purple-500/35 bg-[#160a2a]/80 px-4 py-3.5 text-left no-underline shadow-xl backdrop-blur-md transition hover:border-pink-400/70"
         >
           <div class="flex items-center gap-2">
@@ -258,7 +326,7 @@
           </div>
 
           <!-- Napis NeverStop -->
-          <h1 class="brand-title mb-0 text-6xl leading-none font-extrabold tracking-tight sm:text-8xl md:text-[9.5rem]">NeverStop</h1>
+          <h1 class="brand-title mb-0 text-[2.4rem] leading-none font-extrabold tracking-tight sm:text-8xl md:text-[9.5rem]">NeverStop</h1>
 
           <!-- Ikony social mediów -->
           <div class="my-4 flex items-center gap-2">
@@ -281,7 +349,7 @@
 
           <!-- Disclaimer Early Access v0.2.2 -->
           <div class="glass-card mb-4 rounded-xl px-5 py-3 max-w-xl text-xs sm:text-sm text-purple-200/90 border border-purple-500/30 text-center shadow-lg">
-            <span class="font-bold text-pink-300">Early Access:</span> This is an early stage of development. Bugs, rough edges or minor imperfections may occur. Try out the demo first!
+            <span class="font-bold text-pink-300">Early Access:</span> This is an early stage of development. Bugs, rough edges or minor imperfections may occur. Try out the Free version first!
           </div>
 
           <!-- Mniejszy przycisk Discord w stylu glassmorphism -->
@@ -308,50 +376,84 @@
             </div>
             <span class="text-base font-bold text-white transition group-hover:text-pink-200">View Video Trailer</span>
           </a>
+
+          <!-- Telefon: Przycisk View Video Showcase pod trailerem -->
+          <a
+            href="https://youtu.be/a_9RwGieBh0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="trailer-gradient-card group mt-2 inline-flex items-center justify-center gap-2.5 rounded-xl px-5 py-2.5 lg:hidden"
+          >
+            <div class="rounded-lg border border-pink-300/40 bg-pink-500/25 p-2 text-pink-200 transition group-hover:border-pink-300">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <span class="text-base font-bold text-white transition group-hover:text-pink-200">View Video Showcase</span>
+          </a>
         </section>
 
         <!-- SEKCJA 2 -->
         <section class="flex w-full flex-col items-center">
-          <!-- Napis Free demo available on both platforms -->
-          <div class="mb-6 text-xs font-semibold tracking-wider text-purple-200 uppercase sm:text-sm">Free demo available on both platforms</div>
+          <!-- Napis Free version tylko na Itch.io -->
+          <div class="mb-4 text-xs font-semibold tracking-wider text-purple-200 uppercase sm:text-sm">Free version available on Itch.io</div>
 
-          <!-- Przyciski / Kafelki zakupowe (Patreon i Itch.io) -->
-          <div class="grid w-full max-w-3xl grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- CTA: Try out the Free version here + przycisk do Itch.io -->
+          <div class="mb-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+            <span class="text-sm font-semibold text-purple-100 sm:text-base">Try out the Free version here:</span>
+            <a
+              href="https://neverstopdev.itch.io/neverstop"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="free-btn group inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-white"
+            >
+              <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3.129 1.338c-1.047.622-3.109 2.991-3.129 3.612v1.029c0 1.304 1.219 2.45 2.57 2.45h1.161c.421 0 .783.332.783.753v.783c0 .542-.482.964-1.024.964H1.61c-.886 0-1.61.723-1.61 1.61v.602c0 1.295 1.18 2.379 2.499 2.379h2.09c.422 0 .753.331.753.753v1.175c0 .542-.422.964-.964.964h-1.054c-.886 0-1.61.723-1.61 1.61v1.174c0 1.392 1.217 2.53 2.62 2.53h1.747c.422 0 .753.331.753.753v1.205c0 1.391 1.247 2.53 2.651 2.53h1.325c.422 0 .753-.331.753-.753v-1.175c0-.421.332-.753.753-.753h5.452c.422 0 .753.332.753.753v1.175c0 .422.331.753.753.753h1.325c1.404 0 2.651-1.139 2.651-2.53v-1.205c0-.422.331-.753.753-.753h1.747c1.403 0 2.62-1.138 2.62-2.53v-1.174c0-.887-.724-1.61-1.61-1.61h-1.054c-.542 0-.964-.422-.964-.964v-1.175c0-.422.331-.753.753-.753h2.09c1.319 0 2.499-1.084 2.499-2.379v-.602c0-.887-.724-1.61-1.61-1.61h-1.356c-.542 0-1.024-.422-1.024-.964v-.783c0-.421.362-.753.783-.753h1.161c1.352 0 2.57-1.146 2.57-2.45v-1.029c-.02-.621-2.082-2.99-3.129-3.612C20.574.652 17.587 0 12 0S3.426.652 3.129 1.338zM8.5 11.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>
+              </svg>
+              <span>Get Free Version on Itch.io</span>
+              <svg class="h-3.5 w-3.5 shrink-0 opacity-85 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Przyciski / Kafelki zakupowe (Patreon i Itch.io) - mniejsze -->
+          <div class="grid w-full max-w-2xl grid-cols-1 gap-4 md:grid-cols-2">
             <!-- Patreon Card -->
-            <a href="https://www.patreon.com/cw/NeverStopDev" target="_blank" rel="noopener noreferrer" class="purchase-card group flex cursor-pointer flex-col justify-between rounded-2xl p-6 text-left shadow-2xl">
+            <a href="https://www.patreon.com/cw/NeverStopDev" target="_blank" rel="noopener noreferrer" class="purchase-card group flex cursor-pointer flex-col justify-between rounded-xl p-4 text-left shadow-xl">
               <div>
-                <div class="mb-3 flex items-center justify-between">
-                  <div class="flex items-center gap-3">
-                    <div class="rounded-xl border border-purple-500/30 bg-purple-600/30 p-2.5 text-purple-300 transition group-hover:border-purple-400">
+                <div class="mb-2 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <div class="rounded-lg border border-purple-500/30 bg-purple-600/30 p-2 text-purple-300 transition group-hover:border-purple-400">
                       <!-- Oficjalna czytelna ikona Patreon -->
-                      <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M15.386 0c-4.764 0-8.64 3.861-8.64 8.618 0 4.75 3.876 8.613 8.64 8.613 4.756 0 8.614-3.863 8.614-8.613C24 3.861 20.142 0 15.386 0zM0 24h4.158V0H0v24z"/></svg>
+                      <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M15.386 0c-4.764 0-8.64 3.861-8.64 8.618 0 4.75 3.876 8.613 8.64 8.613 4.756 0 8.614-3.863 8.614-8.613C24 3.861 20.142 0 15.386 0zM0 24h4.158V0H0v24z"/></svg>
                     </div>
-                    <h3 class="text-lg font-bold text-white transition group-hover:text-purple-200">Join on Patreon</h3>
+                    <h3 class="text-base font-bold text-white transition group-hover:text-purple-200">Join on Patreon</h3>
                   </div>
-                  <span class="rounded-full border border-purple-500/30 bg-purple-600/40 px-3 py-1 text-xs font-bold text-purple-200">$5 / mo</span>
+                  <span class="rounded-full border border-purple-500/30 bg-purple-600/40 px-2.5 py-0.5 text-[11px] font-bold text-purple-200 whitespace-nowrap">$5 / mo</span>
                 </div>
-                <div class="mb-2 text-xs font-semibold text-purple-300">Support & grab current release</div>
-                <p class="text-sm leading-relaxed text-purple-200/90">Keep the downloaded release forever. Includes extra presets, direct developer contact, and voting on future updates.</p>
+                <div class="mb-1 text-[11px] font-semibold text-purple-300">Support & grab current release</div>
+                <p class="text-xs leading-relaxed text-purple-200/90">Keep the downloaded release forever. Includes extra presets, direct developer contact, and voting on future updates.</p>
               </div>
             </a>
 
             <!-- Itch.io Card -->
-            <a href="https://neverstopdev.itch.io/neverstop" target="_blank" rel="noopener noreferrer" class="purchase-card group flex cursor-pointer flex-col justify-between rounded-2xl p-6 text-left shadow-2xl">
+            <a href="https://neverstopdev.itch.io/neverstop" target="_blank" rel="noopener noreferrer" class="purchase-card group flex cursor-pointer flex-col justify-between rounded-xl p-4 text-left shadow-xl">
               <div>
-                <div class="mb-3 flex items-center justify-between">
-                  <div class="flex items-center gap-3">
-                    <div class="rounded-xl border border-purple-500/30 bg-purple-600/30 p-2.5 text-purple-300 transition group-hover:border-purple-400">
+                <div class="mb-2 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <div class="rounded-lg border border-purple-500/30 bg-purple-600/30 p-2 text-purple-300 transition group-hover:border-purple-400">
                       <!-- Oficjalna poprawna ikona Itch.io (Simple Icons) -->
-                      <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                      <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M3.129 1.338c-1.047.622-3.109 2.991-3.129 3.612v1.029c0 1.304 1.219 2.45 2.57 2.45h1.161c.421 0 .783.332.783.753v.783c0 .542-.482.964-1.024.964H1.61c-.886 0-1.61.723-1.61 1.61v.602c0 1.295 1.18 2.379 2.499 2.379h2.09c.422 0 .753.331.753.753v1.175c0 .542-.422.964-.964.964h-1.054c-.886 0-1.61.723-1.61 1.61v1.174c0 1.392 1.217 2.53 2.62 2.53h1.747c.422 0 .753.331.753.753v1.205c0 1.391 1.247 2.53 2.651 2.53h1.325c.422 0 .753-.331.753-.753v-1.175c0-.421.332-.753.753-.753h5.452c.422 0 .753.332.753.753v1.175c0 .422.331.753.753.753h1.325c1.404 0 2.651-1.139 2.651-2.53v-1.205c0-.422.331-.753.753-.753h1.747c1.403 0 2.62-1.138 2.62-2.53v-1.174c0-.887-.724-1.61-1.61-1.61h-1.054c-.542 0-.964-.422-.964-.964v-1.175c0-.422.331-.753.753-.753h2.09c1.319 0 2.499-1.084 2.499-2.379v-.602c0-.887-.724-1.61-1.61-1.61h-1.356c-.542 0-1.024-.422-1.024-.964v-.783c0-.421.362-.753.783-.753h1.161c1.352 0 2.57-1.146 2.57-2.45v-1.029c-.02-.621-2.082-2.99-3.129-3.612C20.574.652 17.587 0 12 0S3.426.652 3.129 1.338zM8.5 11.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>
                       </svg>
                     </div>
-                    <h3 class="text-lg font-bold text-white transition group-hover:text-purple-200">Get on Itch.io</h3>
+                    <h3 class="text-base font-bold text-white transition group-hover:text-purple-200">Get on Itch.io</h3>
                   </div>
-                  <span class="rounded-full border border-purple-500/30 bg-purple-600/40 px-3 py-1 text-xs font-bold text-purple-200">$25 once</span>
+                  <span class="rounded-full border border-purple-500/30 bg-purple-600/40 px-2.5 py-0.5 text-[11px] font-bold text-purple-200 whitespace-nowrap">$25 once</span>
                 </div>
-                <div class="mb-2 text-xs font-semibold text-purple-300">Buy once & get lifetime updates</div>
-                <p class="text-sm leading-relaxed text-purple-200/90">Get the full version with lifetime access to all future updates. No recurring subscriptions.</p>
+                <div class="mb-1 text-[11px] font-semibold text-purple-300">Buy once & get lifetime updates</div>
+                <p class="text-xs leading-relaxed text-purple-200/90">Get the full version with lifetime access to all future updates. No recurring subscriptions.</p>
               </div>
             </a>
           </div>
@@ -360,7 +462,8 @@
         <!-- Telefon: Blur Roulette oraz Guide na samym dole -->
         <div class="flex w-full max-w-md flex-col gap-3 lg:hidden">
           <a
-            href="https://getneverstop.com/guide"
+            href="guide/"
+            data-spiral-nav
             class="glass-card group flex w-full flex-col items-start gap-1 rounded-2xl px-4 py-3.5 text-left no-underline shadow-xl"
           >
             <div class="flex items-center gap-2">
@@ -377,7 +480,8 @@
           </a>
 
           <a
-            href="https://getneverstop.com/blurroulette"
+            href="blurroulette/"
+            data-spiral-nav
             class="glass-card group flex w-full flex-col items-start gap-1 rounded-2xl px-4 py-3.5 text-left no-underline shadow-xl"
           >
             <div class="flex items-center gap-2">
@@ -397,9 +501,11 @@
       </main>
 
       <!-- SEKCJA 3 (STOPKA) -->
-      <footer id="footer-trigger" class="z-10 mt-auto flex w-full flex-col items-center gap-1 py-2 text-xs font-medium tracking-widest text-purple-300 uppercase cursor-pointer transition hover:text-white">
-        <span>Scroll down (or click) for details</span>
-        <svg class="mt-0.5 h-5 w-5 animate-bounce text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+      <footer id="footer-trigger" class="z-10 mt-auto flex w-full cursor-pointer flex-col items-center gap-1.5 py-3 text-purple-200 transition hover:text-white">
+        <span class="inline-flex items-center justify-center rounded-full border border-pink-400/60 bg-[#2a0f52]/85 px-6 py-3 text-center text-sm font-bold tracking-widest text-white uppercase shadow-[0_0_28px_-4px_rgba(192,132,252,0.65)] backdrop-blur-md transition duration-300 hover:scale-[1.03] hover:border-pink-300 hover:bg-purple-800/75 sm:text-base">
+          Scroll down (or click) for details
+        </span>
+        <svg class="mt-0.5 h-7 w-7 animate-bounce text-pink-300 drop-shadow-[0_0_8px_rgba(244,114,182,0.65)]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
       </footer>
     </div>
 
@@ -407,8 +513,9 @@
     <div id="view-2" class="view-section z-10 hidden min-h-screen w-full flex-col items-center justify-start text-center opacity-0 px-4 py-12 sm:py-16"></div>
 
     <!-- Płótno na samym wierzchu tuż przed skryptem -->
-    <canvas id="spiral" style="position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none"></canvas>
+    <canvas id="spiral" style="position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none;opacity:0"></canvas>
 
+    <script src="spiral-transition.js"></script>
     <script>
   const view1 = document.getElementById('view-1');
   const view2 = document.getElementById('view-2');
@@ -419,25 +526,34 @@
   const ARMS = 5;                // liczba ramion spirali
   const MAX_TWIST = 4;           // maks. skręcenie w radianach (zakrzywienie)
   const THRESH = 1000;           // ile "scrolla" do punktu krytycznego
-  const SPIN_MS = 2000;          // czas obrotu + odsłonięcia
+  const SPIN_MS = 2800;          // czas obrotu + odsłonięcia
   const SPIN_TURNS = 0.8;        // ile obrotów w fazie spin
-  const SWAP_AT = 0.6;           // moment podmiany widoków (0..1 fazy spin)
+  const SWAP_AT = 0.55;          // moment podmiany widoków (0..1 fazy spin)
+  const RENDER_MAX = 1920;       // rozdzielczość bufora spirali (skalowany do ekranu)
+  const STEPS = 96;              // segmenty ramienia spirali
 
   let acc = 0, shown = 0, lastInput = 0;
   let phase = 'idle';            // idle | spin | done | reverse-spin
   let rot = 0, rot0 = 0, spinStart = 0, swapped = false;
   let detailsLoaded = false;
   let detailsPromise = null;
+  let prevFrame = 0;
+  const FADE_TAU = 0.32;         // s - jak wolno spirala się pojawia / chowa (time-based)
+  const DWELL_MS = 200;          // ms - chwila na granicy scrolla zanim zmiana sceny się zacznie
+  let fwdDwellStart = 0, backDwellStart = 0, lastScrollTime = 0;
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const smooth = t => t * t * (3 - 2 * t);
-  const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const easeInOut = t => 0.5 - 0.5 * Math.cos(Math.PI * t);
 
   function bindBackTrigger() {
     const backTrigger = document.getElementById('back-trigger');
     if (backTrigger) {
       backTrigger.addEventListener('click', () => {
-        triggerReverseTransition();
+        // Fade in the mirrored spiral gradually first, then the reverse spin starts.
+        if (phase !== 'done') return;
+        acc = THRESH;
+        lastInput = performance.now();
       });
     }
   }
@@ -467,55 +583,73 @@
   // Pobierz treść drugiego widoku w tle od razu po wejściu na stronę
   loadDetailsView();
 
+  // Spirala rysowana jest w mniejszym buforze offscreen (płynnie nawet na dużych ekranach),
+  // a fade in/out robi CSS opacity na canvasie (jeden tani drawImage na klatkę).
+  const off = document.createElement('canvas');
+  const octx = off.getContext('2d');
+  let spiralGrad = null;
+
   function resize() {
-    const d = window.devicePixelRatio || 1;
-    canvas.width = innerWidth * d;
-    canvas.height = innerHeight * d;
-    ctx.setTransform(d, 0, 0, d, 0, 0);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+    const scale = Math.min(1, RENDER_MAX / Math.max(canvas.width, canvas.height));
+    off.width = Math.max(2, Math.round(canvas.width * scale));
+    off.height = Math.max(2, Math.round(canvas.height * scale));
+    const R = Math.hypot(off.width / 2, off.height / 2) * 1.05;
+    // Gradient w układzie po translate(cx, cy) -> środek spirali (0, 0), nie róg ekranu
+    spiralGrad = octx.createRadialGradient(0, 0, 0, 0, 0, R);
+    spiralGrad.addColorStop(0, '#f5d0fe');
+    spiralGrad.addColorStop(0.3, '#c084fc');
+    spiralGrad.addColorStop(0.65, '#7e22ce');
+    spiralGrad.addColorStop(1, '#3b0764');
   }
   resize();
   addEventListener('resize', resize);
 
   function drawSpiral(twist, alpha, rotation) {
-    const w = innerWidth, h = innerHeight;
-    ctx.clearRect(0, 0, w, h);
-    if (alpha <= 0.002) return;
+    if (alpha <= 0.002) {
+      if (canvas.style.opacity !== '0') {
+        canvas.style.opacity = '0';
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      return;
+    }
 
-    const cx = w / 2, cy = h / 2;
+    const ow = off.width, oh = off.height;
+    const cx = ow / 2, cy = oh / 2;
     const R = Math.hypot(cx, cy) * 1.05;
-    const STEPS = 70;
     const wedge = (Math.PI / ARMS) * 1.15;
 
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = '#12042a';
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.translate(cx, cy);
-    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
-    g.addColorStop(0, '#f5d0fe');
-    g.addColorStop(0.3, '#c084fc');
-    g.addColorStop(0.65, '#7e22ce');
-    g.addColorStop(1, '#3b0764');
-    ctx.fillStyle = g;
+    octx.setTransform(1, 0, 0, 1, 0, 0);
+    octx.clearRect(0, 0, ow, oh);
+    octx.fillStyle = '#12042a';
+    octx.fillRect(0, 0, ow, oh);
+    octx.translate(cx, cy);
+    octx.fillStyle = spiralGrad;
 
     for (let i = 0; i < ARMS; i++) {
       const base = rotation + (i * 2 * Math.PI) / ARMS;
-      ctx.beginPath();
+      octx.beginPath();
       for (let s = 0; s <= STEPS; s++) {
         const k = s / STEPS, r = R * k;
         const a = base + twist * Math.pow(k, 0.8);
-        ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        const x = Math.cos(a) * r, y = Math.sin(a) * r;
+        if (s === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
       }
       for (let s = STEPS; s >= 0; s--) {
         const k = s / STEPS, r = R * k;
         const a = base + wedge + twist * Math.pow(k, 0.8);
-        ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        octx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
       }
-      ctx.closePath();
-      ctx.fill();
+      octx.closePath();
+      octx.fill();
     }
-    ctx.restore();
+    octx.setTransform(1, 0, 0, 1, 0, 0);
+
+    canvas.style.opacity = String(alpha);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
   }
 
   function revealView2() {
@@ -544,11 +678,9 @@
   function triggerTransitionToView2() {
     if (phase !== 'idle') return;
     loadDetailsView();
-    phase = 'spin';
-    spinStart = performance.now();
-    rot0 = rot;
+    // Fade in the spiral gradually first, the spin starts once it is fully shown.
     acc = THRESH;
-    shown = 1;
+    lastInput = performance.now();
   }
 
   function triggerReverseTransition() {
@@ -560,12 +692,19 @@
   }
 
   function frame(now) {
-    if (phase === 'idle') {
-      if (now - lastInput > 350) acc = Math.max(0, acc - 8);
-      shown += (acc / THRESH - shown) * 0.12;
-      rot += 0.003 + shown * 0.02;
+    const dt = prevFrame ? Math.min(0.05, (now - prevFrame) / 1000) : 1 / 60;
+    prevFrame = now;
+    const fadeK = 1 - Math.exp(-dt / FADE_TAU);
 
-      const alpha = smooth(clamp(shown / 0.85, 0, 1));
+    // Gest skończony (brak scrolla przez chwilę) -> kolejny scroll znów musi odczekać DWELL_MS na granicy
+    if (now - lastScrollTime > 400) { fwdDwellStart = 0; backDwellStart = 0; }
+
+    if (phase === 'idle') {
+      if (now - lastInput > 350 && acc < THRESH) acc = Math.max(0, acc - 480 * dt);
+      shown += (acc / THRESH - shown) * fadeK;
+      rot += (0.18 + shown * 1.2) * dt;
+
+      const alpha = smooth(clamp(shown, 0, 1));
       drawSpiral(MAX_TWIST * smooth(shown), alpha, rot);
 
       if (acc >= THRESH && shown > 0.985) {
@@ -586,7 +725,7 @@
         twist = MAX_TWIST * (1 - u);
         alpha = 1 - u;
       } else {
-        twist = MAX_TWIST * (1 + 0.25 * Math.sin((t / SWAP_AT) * Math.PI));
+        twist = MAX_TWIST * (1 + 0.2 * Math.sin((t / SWAP_AT) * Math.PI));
       }
       drawSpiral(twist, alpha, rot);
 
@@ -594,11 +733,26 @@
         phase = 'done'; 
         acc = 0; 
         shown = 0; 
-        ctx.clearRect(0, 0, innerWidth, innerHeight); 
+        drawSpiral(0, 0, 0);
       }
     } else if (phase === 'done') {
-      // W fazie 'done' użytkownik jest w widoku 2
-      // Sprawdzamy czy próbuje scrollować w górę (lub jest na samej górze i wykonał ruch)
+      // W fazie 'done' użytkownik jest w widoku 2.
+      // Scroll w górę na samej górze akumuluje się do progu (tak jak scroll w dół przy wejściu).
+      if (now - lastInput > 350 && acc < THRESH) acc = Math.max(0, acc - 480 * dt);
+      shown += (acc / THRESH - shown) * fadeK;
+
+      if (shown > 0.003 || acc > 4) {
+        // Mirrored spiral: opposite twist AND opposite rotation direction,
+        // so the preview already spins the same way as the reverse spin.
+        rot -= (0.18 + shown * 1.2) * dt;
+        const alpha = smooth(clamp(shown, 0, 1));
+        drawSpiral(-MAX_TWIST * smooth(shown), alpha, rot);
+        if (acc >= THRESH && shown > 0.985) {
+          triggerReverseTransition();
+        }
+      } else if (acc > 0) {
+        acc = 0;
+      }
     } else if (phase === 'reverse-spin') {
       const t = clamp((now - spinStart) / SPIN_MS, 0, 1);
       rot = rot0 - easeInOut(t) * Math.PI * 2 * SPIN_TURNS;
@@ -615,11 +769,11 @@
         }, 250);
       }
 
+      // Mirror of the entry spin: negated twist and opposite rotation direction
       let twist = 0, alpha = 1;
       if (t <= SWAP_AT) {
-        const u = smooth(t / SWAP_AT);
-        twist = -MAX_TWIST * u;
-        alpha = u;
+        twist = -(MAX_TWIST * (1 + 0.2 * Math.sin((t / SWAP_AT) * Math.PI)));
+        alpha = 1;
       } else {
         const u = smooth((t - SWAP_AT) / (1 - SWAP_AT));
         twist = -MAX_TWIST * (1 - u);
@@ -632,24 +786,48 @@
         acc = 0;
         shown = 0;
         swapped = false;
-        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        drawSpiral(0, 0, 0);
       }
     }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
+  // Czy strona jest przewinięta do samego końca (dół / góra)
+  function atBottom() {
+    return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+  }
+  function atTop() {
+    return window.scrollY <= 5;
+  }
+
   // Obsługa scrolla w widoku 1 (przejście do widoku 2)
   addEventListener('wheel', e => {
     if (phase === 'spin' || phase === 'reverse-spin') return;
-    
-    if (phase === 'idle' && e.deltaY > 0) {
-      acc = clamp(acc + e.deltaY, 0, THRESH);
-      lastInput = performance.now();
+    const now = performance.now();
+    lastScrollTime = now;
+
+    if (phase === 'idle') {
+      if (e.deltaY > 0 && atBottom()) {
+        // Zmiana sceny dopiero po dojechaniu do dołu i odczekaniu DWELL_MS
+        if (!fwdDwellStart) fwdDwellStart = now;
+        if (now - fwdDwellStart >= DWELL_MS) {
+          acc = clamp(acc + e.deltaY, 0, THRESH);
+          lastInput = now;
+        }
+      } else {
+        fwdDwellStart = 0;
+      }
     } else if (phase === 'done') {
-      // Jeśli jesteśmy w widoku 2 i użytkownik scrolluje w górę będąc na górze strony
-      if (window.scrollY <= 5 && e.deltaY < 0) {
-        triggerReverseTransition();
+      // W widoku 2: scroll w górę na samej górze strony, z opóźnieniem DWELL_MS
+      if (e.deltaY < 0 && atTop()) {
+        if (!backDwellStart) backDwellStart = now;
+        if (now - backDwellStart >= DWELL_MS) {
+          acc = clamp(acc - e.deltaY, 0, THRESH);
+          lastInput = now;
+        }
+      } else if (!atTop()) {
+        backDwellStart = 0;
       }
     }
   }, { passive: true });
@@ -661,12 +839,29 @@
     if (phase === 'spin' || phase === 'reverse-spin') return;
     const y = e.touches[0].clientY;
     const delta = touchY - y;
-    
-    if (phase === 'idle' && delta > 0) {
-      acc = clamp(acc + delta * 2, 0, THRESH);
-      lastInput = performance.now();
-    } else if (phase === 'done' && window.scrollY <= 5 && delta < 0) {
-      triggerReverseTransition();
+    const now = performance.now();
+    lastScrollTime = now;
+
+    if (phase === 'idle') {
+      if (delta > 0 && atBottom()) {
+        if (!fwdDwellStart) fwdDwellStart = now;
+        if (now - fwdDwellStart >= DWELL_MS) {
+          acc = clamp(acc + delta * 2, 0, THRESH);
+          lastInput = now;
+        }
+      } else {
+        fwdDwellStart = 0;
+      }
+    } else if (phase === 'done') {
+      if (delta < 0 && atTop()) {
+        if (!backDwellStart) backDwellStart = now;
+        if (now - backDwellStart >= DWELL_MS) {
+          acc = clamp(acc - delta * 2, 0, THRESH);
+          lastInput = now;
+        }
+      } else if (!atTop()) {
+        backDwellStart = 0;
+      }
     }
     touchY = y;
   }, { passive: true });

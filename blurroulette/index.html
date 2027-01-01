@@ -1021,6 +1021,7 @@
 
     <div id="fullscreen-hint">F to fullscreen</div>
 
+    <script src="../spiral-transition.js"></script>
     <script>
         const topLeftSiteBtn = document.getElementById('top-left-site-btn');
         const topLeftLinks = document.getElementById('top-left-links');
@@ -1202,7 +1203,9 @@
         let gridBlurCacheDirty = true;
 
         topLeftSiteBtn.addEventListener('click', () => {
-            window.location.href = 'https://getneverstop.com/';
+            const target = new URL('../index.html', window.location.href).href;
+            if (window.SpiralTransition) window.SpiralTransition.leave(target, { reverse: true });
+            else window.location.href = target;
         });
 
         function clamp(val, min, max) {

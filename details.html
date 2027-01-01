@@ -175,6 +175,51 @@
             </div>
           </div>
 
+          <!-- 10. Grid Layout -->
+          <div class="glass-card rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="rounded-lg bg-purple-600/30 border border-purple-500/30 p-2 text-purple-300">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+                </div>
+                <h4 class="text-lg font-bold text-white">Grid Layout</h4>
+              </div>
+              <p class="text-sm text-purple-200/90 font-light leading-relaxed">
+                Arrange slides in custom grids such as <code class="text-purple-300 bg-purple-950/80 px-1.5 py-0.5 rounded">3x2</code> or <code class="text-purple-300 bg-purple-950/80 px-1.5 py-0.5 rounded">6x4</code>. Any size is supported, with adjustable effects for every tile.
+              </p>
+            </div>
+          </div>
+
+          <!-- 11. Playlist Creator -->
+          <div class="glass-card rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="rounded-lg bg-purple-600/30 border border-purple-500/30 p-2 text-purple-300">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M4 12h10M4 18h6M17 10l4 3-4 3v-6z"/></svg>
+                </div>
+                <h4 class="text-lg font-bold text-white">Playlist Creator</h4>
+              </div>
+              <p class="text-sm text-purple-200/90 font-light leading-relaxed">
+                Plan the layout manually with hand-picked photos, or let rule sets build it for you, such as folder sequences and weighted randomness.
+              </p>
+            </div>
+          </div>
+
+          <!-- 12. Video Export -->
+          <div class="glass-card rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="rounded-lg bg-purple-600/30 border border-purple-500/30 p-2 text-purple-300">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </div>
+                <h4 class="text-lg font-bold text-white">Video Export</h4>
+              </div>
+              <p class="text-sm text-purple-200/90 font-light leading-relaxed">
+                Export your generated slideshow as a video in a wide range of resolutions and aspect ratios.
+              </p>
+            </div>
+          </div>
+
         </div>
 
         <!-- Przyszłość: Drzewko sesji z ikoną drzewa -->
@@ -190,48 +235,67 @@
           </p>
         </div>
 
-        <!-- Nagłówek Download free demo... w tym samym rozmiarze co About the author -->
-        <h3 class="plain-title mb-6 text-2xl font-bold sm:text-3xl text-center">
-          Download <span class="brand-title">free demo</span> or get a full version here!
+        <!-- Nagłówek Download the Free version... w tym samym rozmiarze co About the author -->
+        <h3 class="plain-title mb-4 text-2xl font-bold sm:text-3xl text-center">
+          Download the <span class="brand-title">Free version</span> or get the full version here!
         </h3>
 
-        <!-- Przciski z linkami (Patreon i Itch.io) - wyróżnione -->
-        <div class="grid w-full max-w-3xl grid-cols-1 gap-6 md:grid-cols-2 mb-12">
+        <!-- CTA: Try out the Free version here + przycisk do Itch.io -->
+        <div class="mb-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+          <span class="text-sm font-semibold text-purple-100 sm:text-base">Try out the Free version here:</span>
+          <a
+            href="https://neverstopdev.itch.io/neverstop"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="free-btn group inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-white"
+          >
+            <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.129 1.338c-1.047.622-3.109 2.991-3.129 3.612v1.029c0 1.304 1.219 2.45 2.57 2.45h1.161c.421 0 .783.332.783.753v.783c0 .542-.482.964-1.024.964H1.61c-.886 0-1.61.723-1.61 1.61v.602c0 1.295 1.18 2.379 2.499 2.379h2.09c.422 0 .753.331.753.753v1.175c0 .542-.422.964-.964.964h-1.054c-.886 0-1.61.723-1.61 1.61v1.174c0 1.392 1.217 2.53 2.62 2.53h1.747c.422 0 .753.331.753.753v1.205c0 1.391 1.247 2.53 2.651 2.53h1.325c.422 0 .753-.331.753-.753v-1.175c0-.421.332-.753.753-.753h5.452c.422 0 .753.332.753.753v1.175c0 .422.331.753.753.753h1.325c1.404 0 2.651-1.139 2.651-2.53v-1.205c0-.422.331-.753.753-.753h1.747c1.403 0 2.62-1.138 2.62-2.53v-1.174c0-.887-.724-1.61-1.61-1.61h-1.054c-.542 0-.964-.422-.964-.964v-1.175c0-.422.331-.753.753-.753h2.09c1.319 0 2.499-1.084 2.499-2.379v-.602c0-.887-.724-1.61-1.61-1.61h-1.356c-.542 0-1.024-.422-1.024-.964v-.783c0-.421.362-.753.783-.753h1.161c1.352 0 2.57-1.146 2.57-2.45v-1.029c-.02-.621-2.082-2.99-3.129-3.612C20.574.652 17.587 0 12 0S3.426.652 3.129 1.338zM8.5 11.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>
+            </svg>
+            <span>Get Free Version on Itch.io</span>
+            <svg class="h-3.5 w-3.5 shrink-0 opacity-85 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Przyciski z linkami (Patreon i Itch.io) - mniejsze / wyróżnione -->
+        <div class="grid w-full max-w-2xl grid-cols-1 gap-4 md:grid-cols-2 mb-12">
           <!-- Patreon Card -->
-          <a href="https://www.patreon.com/cw/NeverStopDev" target="_blank" rel="noopener noreferrer" class="purchase-card group block flex cursor-pointer flex-col justify-between rounded-2xl p-6 text-left shadow-2xl">
+          <a href="https://www.patreon.com/cw/NeverStopDev" target="_blank" rel="noopener noreferrer" class="purchase-card group block flex cursor-pointer flex-col justify-between rounded-xl p-4 text-left shadow-xl">
             <div>
-              <div class="mb-3 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <div class="rounded-xl border border-purple-500/30 bg-purple-600/30 p-2.5 text-purple-300 transition group-hover:border-purple-400">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="rounded-lg border border-purple-500/30 bg-purple-600/30 p-2 text-purple-300 transition group-hover:border-purple-400">
                     <!-- Oficjalna czytelna ikona Patreon -->
-                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M15.386 0c-4.764 0-8.64 3.861-8.64 8.618 0 4.75 3.876 8.613 8.64 8.613 4.756 0 8.614-3.863 8.614-8.613C24 3.861 20.142 0 15.386 0zM0 24h4.158V0H0v24z"/></svg>
+                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M15.386 0c-4.764 0-8.64 3.861-8.64 8.618 0 4.75 3.876 8.613 8.64 8.613 4.756 0 8.614-3.863 8.614-8.613C24 3.861 20.142 0 15.386 0zM0 24h4.158V0H0v24z"/></svg>
                   </div>
-                  <h3 class="text-lg font-bold text-white transition group-hover:text-purple-200">Join on Patreon</h3>
+                  <h3 class="text-base font-bold text-white transition group-hover:text-purple-200">Join on Patreon</h3>
                 </div>
-                <span class="rounded-full border border-purple-500/30 bg-purple-600/40 px-3 py-1 text-xs font-bold text-purple-200">$5 / mo</span>
+                <span class="rounded-full border border-purple-500/30 bg-purple-600/40 px-2.5 py-0.5 text-[11px] font-bold text-purple-200 whitespace-nowrap">$5 / mo</span>
               </div>
-              <div class="mb-2 text-xs font-semibold text-purple-300">Support & grab current release</div>
-              <p class="text-sm leading-relaxed text-purple-200/90">Keep the downloaded release forever. Includes extra presets, direct developer contact, and voting on future updates.</p>
+              <div class="mb-1 text-[11px] font-semibold text-purple-300">Support & grab current release</div>
+              <p class="text-xs leading-relaxed text-purple-200/90">Keep the downloaded release forever. Includes extra presets, direct developer contact, and voting on future updates.</p>
             </div>
           </a>
 
           <!-- Itch.io Card -->
-          <a href="https://neverstopdev.itch.io/neverstop" target="_blank" rel="noopener noreferrer" class="purchase-card group block flex cursor-pointer flex-col justify-between rounded-2xl p-6 text-left shadow-2xl">
+          <a href="https://neverstopdev.itch.io/neverstop" target="_blank" rel="noopener noreferrer" class="purchase-card group block flex cursor-pointer flex-col justify-between rounded-xl p-4 text-left shadow-xl">
             <div>
-              <div class="mb-3 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <div class="rounded-xl border border-purple-500/30 bg-purple-600/30 p-2.5 text-purple-300 transition group-hover:border-purple-400">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="rounded-lg border border-purple-500/30 bg-purple-600/30 p-2 text-purple-300 transition group-hover:border-purple-400">
                     <!-- Oficjalna poprawna ikona Itch.io (Simple Icons) -->
-                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M3.129 1.338c-1.047.622-3.109 2.991-3.129 3.612v1.029c0 1.304 1.219 2.45 2.57 2.45h1.161c.421 0 .783.332.783.753v.783c0 .542-.482.964-1.024.964H1.61c-.886 0-1.61.723-1.61 1.61v.602c0 1.295 1.18 2.379 2.499 2.379h2.09c.422 0 .753.331.753.753v1.175c0 .542-.422.964-.964.964h-1.054c-.886 0-1.61.723-1.61 1.61v1.174c0 1.392 1.217 2.53 2.62 2.53h1.747c.422 0 .753.331.753.753v1.205c0 1.391 1.247 2.53 2.651 2.53h1.325c.422 0 .753-.331.753-.753v-1.175c0-.421.332-.753.753-.753h5.452c.422 0 .753.332.753.753v1.175c0 .422.331.753.753.753h1.325c1.404 0 2.651-1.139 2.651-2.53v-1.205c0-.422.331-.753.753-.753h1.747c1.403 0 2.62-1.138 2.62-2.53v-1.174c0-.887-.724-1.61-1.61-1.61h-1.054c-.542 0-.964-.422-.964-.964v-1.175c0-.422.331-.753.753-.753h2.09c1.319 0 2.499-1.084 2.499-2.379v-.602c0-.887-.724-1.61-1.61-1.61h-1.356c-.542 0-1.024-.422-1.024-.964v-.783c0-.421.362-.753.783-.753h1.161c1.352 0 2.57-1.146 2.57-2.45v-1.029c-.02-.621-2.082-2.99-3.129-3.612C20.574.652 17.587 0 12 0S3.426.652 3.129 1.338zM8.5 11.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>
                       </svg>
                     </div>
-                    <h3 class="text-lg font-bold text-white transition group-hover:text-purple-200">Get on Itch.io</h3>
+                    <h3 class="text-base font-bold text-white transition group-hover:text-purple-200">Get on Itch.io</h3>
                   </div>
-                  <span class="rounded-full border border-purple-500/30 bg-purple-600/40 px-3 py-1 text-xs font-bold text-purple-200">$25 once</span>
+                  <span class="rounded-full border border-purple-500/30 bg-purple-600/40 px-2.5 py-0.5 text-[11px] font-bold text-purple-200 whitespace-nowrap">$25 once</span>
                 </div>
-                <div class="mb-2 text-xs font-semibold text-purple-300">Buy once & get lifetime updates</div>
-                <p class="text-sm leading-relaxed text-purple-200/90">Get the full version with lifetime access to all future updates. No recurring subscriptions.</p>
+                <div class="mb-1 text-[11px] font-semibold text-purple-300">Buy once & get lifetime updates</div>
+                <p class="text-xs leading-relaxed text-purple-200/90">Get the full version with lifetime access to all future updates. No recurring subscriptions.</p>
               </div>
             </a>
           </div>
